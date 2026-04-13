@@ -1,0 +1,121 @@
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <a href="{% url 'accounts:redirect' %}" class="d-flex align-items-center text-white text-decoration-none">
+            <div class="d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px; background: var(--gradient-brand); border-radius: var(--radius-sm);">
+                <i class="bi bi-stars text-white" style="font-size: 0.85rem;"></i>
+            </div>
+            <span class="fw-bold tracking-tight" style="font-size: 1.05rem;">Career<span class="gradient-text">AI</span></span>
+        </a>
+    </div>
+    <div class="sidebar-content">
+        {% if user.is_student %}
+        <!-- Student Sidebar -->
+        <div class="sidebar-section">
+            <span class="sidebar-label">MAIN</span>
+            <a href="{% url 'student:dashboard' %}" class="sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            </a>
+            <a href="{% url 'student:profile_edit' %}" class="sidebar-link {% if request.resolver_match.url_name == 'profile_edit' %}active{% endif %}">
+                <i class="bi bi-person-fill"></i> My Profile
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">APTITUDE</span>
+            <a href="{% url 'aptitude:start' %}" class="sidebar-link {% if request.resolver_match.url_name == 'start' %}active{% endif %}">
+                <i class="bi bi-pencil-square"></i> Take Test
+            </a>
+            <a href="{% url 'aptitude:history' %}" class="sidebar-link {% if request.resolver_match.url_name == 'history' %}active{% endif %}">
+                <i class="bi bi-clock-history"></i> Score History
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">AI GUIDANCE</span>
+            <a href="{% url 'ai_engine:generate' %}" class="sidebar-link {% if request.resolver_match.url_name == 'generate' %}active{% endif %}">
+                <i class="bi bi-magic"></i> Get Recommendations
+            </a>
+            <a href="{% url 'ai_engine:recommendations' %}" class="sidebar-link {% if request.resolver_match.url_name == 'recommendations' %}active{% endif %}">
+                <i class="bi bi-list-stars"></i> My Recommendations
+            </a>
+            <a href="{% url 'ai_engine:roadmap' %}" class="sidebar-link {% if request.resolver_match.url_name == 'roadmap' %}active{% endif %}">
+                <i class="bi bi-signpost-split-fill"></i> Career Roadmap
+            </a>
+            <a href="{% url 'ai_engine:chatbot' %}" class="sidebar-link {% if request.resolver_match.url_name == 'chatbot' %}active{% endif %}">
+                <i class="bi bi-chat-dots-fill"></i> AI Counselor
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">PROGRESS</span>
+            <a href="{% url 'student:skill_progress' %}" class="sidebar-link {% if request.resolver_match.url_name == 'skill_progress' %}active{% endif %}">
+                <i class="bi bi-trophy-fill"></i> Skill Progress
+            </a>
+            <a href="{% url 'market_data:career_list' %}" class="sidebar-link {% if request.resolver_match.url_name == 'career_list' %}active{% endif %}">
+                <i class="bi bi-graph-up-arrow"></i> Market Trends
+            </a>
+        </div>
+
+        {% elif user.is_admin_user %}
+        <!-- Admin Sidebar -->
+        <div class="sidebar-section">
+            <span class="sidebar-label">DASHBOARD</span>
+            <a href="{% url 'admin_panel:dashboard' %}" class="sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i> Analytics
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">MANAGE</span>
+            <a href="{% url 'admin_panel:manage_categories' %}" class="sidebar-link {% if request.resolver_match.url_name == 'manage_categories' %}active{% endif %}">
+                <i class="bi bi-collection-fill"></i> Categories
+            </a>
+            <a href="{% url 'admin_panel:manage_questions' %}" class="sidebar-link {% if request.resolver_match.url_name == 'manage_questions' %}active{% endif %}">
+                <i class="bi bi-question-circle-fill"></i> Questions
+            </a>
+            <a href="{% url 'admin_panel:users_list' %}" class="sidebar-link {% if request.resolver_match.url_name == 'users_list' %}active{% endif %}">
+                <i class="bi bi-people-fill"></i> Users
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">AI SYSTEM</span>
+            <a href="{% url 'admin_panel:scores_list' %}" class="sidebar-link {% if request.resolver_match.url_name == 'scores_list' %}active{% endif %}">
+                <i class="bi bi-bar-chart-fill"></i> Aptitude Scores
+            </a>
+            <a href="{% url 'admin_panel:recommendations_list' %}" class="sidebar-link {% if request.resolver_match.url_name == 'recommendations_list' %}active{% endif %}">
+                <i class="bi bi-robot"></i> Recommendations
+            </a>
+            <a href="{% url 'admin_panel:ai_monitoring' %}" class="sidebar-link {% if request.resolver_match.url_name == 'ai_monitoring' %}active{% endif %}">
+                <i class="bi bi-activity"></i> AI Monitoring
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">EXPORT</span>
+            <a href="{% url 'admin_panel:export_users_csv' %}" class="sidebar-link">
+                <i class="bi bi-filetype-csv"></i> Export Users
+            </a>
+            <a href="{% url 'admin_panel:export_scores_csv' %}" class="sidebar-link">
+                <i class="bi bi-filetype-csv"></i> Export Scores
+            </a>
+            <a href="{% url 'admin_panel:export_report_pdf' %}" class="sidebar-link">
+                <i class="bi bi-filetype-pdf"></i> PDF Report
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+        <div class="d-flex align-items-center gap-2">
+            <div class="nx-avatar" style="width: 30px; height: 30px; font-size: 0.75rem;">
+                {{ user.first_name|default:user.username|truncatechars:1|upper }}
+            </div>
+            <div style="flex: 1; min-width: 0;">
+                <div style="font-size: 0.775rem; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ user.first_name|default:user.username }}</div>
+                <div style="font-size: 0.625rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em;">{{ user.role }}</div>
+            </div>
+        </div>
+    </div>
+</aside>

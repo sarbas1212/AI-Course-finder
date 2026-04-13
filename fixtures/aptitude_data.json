@@ -1,0 +1,580 @@
+[
+  {
+    "model": "aptitude.aptitudecategory",
+    "pk": 1,
+    "fields": {
+      "name": "Logical Reasoning",
+      "description": "Analytical and logical thinking ability",
+      "weight": 1.2,
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.aptitudecategory",
+    "pk": 2,
+    "fields": {
+      "name": "Verbal Ability",
+      "description": "Language comprehension and communication skills",
+      "weight": 1.0,
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.aptitudecategory",
+    "pk": 3,
+    "fields": {
+      "name": "Quantitative Aptitude",
+      "description": "Numerical and mathematical reasoning",
+      "weight": 1.1,
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.aptitudecategory",
+    "pk": 4,
+    "fields": {
+      "name": "Technical Knowledge",
+      "description": "Computer science and technology fundamentals",
+      "weight": 1.3,
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.aptitudecategory",
+    "pk": 5,
+    "fields": {
+      "name": "General Awareness",
+      "description": "Current affairs and general knowledge",
+      "weight": 0.8,
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.aptitudecategory",
+    "pk": 6,
+    "fields": {
+      "name": "Personality & Interest",
+      "description": "Work style and career interest indicators",
+      "weight": 0.9,
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "text": "If all Zips are Zaps, and some Zaps are Zops, which statement must be true?",
+      "option_a": "All Zips are Zops",
+      "option_b": "Some Zips may be Zops",
+      "option_c": "No Zips are Zops",
+      "option_d": "All Zops are Zips",
+      "correct_option": "B",
+      "difficulty": "MEDIUM",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 2,
+    "fields": {
+      "category": 1,
+      "text": "What comes next in the series: 2, 6, 12, 20, 30, ?",
+      "option_a": "40",
+      "option_b": "42",
+      "option_c": "38",
+      "option_d": "44",
+      "correct_option": "B",
+      "difficulty": "MEDIUM",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 3,
+    "fields": {
+      "category": 1,
+      "text": "A is the brother of B. B is the sister of C. How is C related to A?",
+      "option_a": "Brother",
+      "option_b": "Sister",
+      "option_c": "Sibling",
+      "option_d": "Cannot be determined",
+      "correct_option": "D",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 4,
+    "fields": {
+      "category": 1,
+      "text": "If APPLE is coded as 50, then MANGO is coded as?",
+      "option_a": "55",
+      "option_b": "57",
+      "option_c": "59",
+      "option_d": "61",
+      "correct_option": "B",
+      "difficulty": "HARD",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 5,
+    "fields": {
+      "category": 1,
+      "text": "Complete the analogy: Book : Reading :: Fork : ?",
+      "option_a": "Writing",
+      "option_b": "Eating",
+      "option_c": "Cooking",
+      "option_d": "Stirring",
+      "correct_option": "B",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 6,
+    "fields": {
+      "category": 2,
+      "text": "Choose the word most similar in meaning to 'Pragmatic':",
+      "option_a": "Idealistic",
+      "option_b": "Practical",
+      "option_c": "Dogmatic",
+      "option_d": "Theoretical",
+      "correct_option": "B",
+      "difficulty": "MEDIUM",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 7,
+    "fields": {
+      "category": 2,
+      "text": "Select the correct sentence:",
+      "option_a": "He don't know nothing",
+      "option_b": "He doesn't know anything",
+      "option_c": "He don't know anything",
+      "option_d": "He doesn't knows anything",
+      "correct_option": "B",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 8,
+    "fields": {
+      "category": 2,
+      "text": "The antonym of 'Benevolent' is:",
+      "option_a": "Kind",
+      "option_b": "Generous",
+      "option_c": "Malevolent",
+      "option_d": "Charitable",
+      "correct_option": "C",
+      "difficulty": "MEDIUM",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 9,
+    "fields": {
+      "category": 2,
+      "text": "Fill in the blank: The committee ___ its decision yesterday.",
+      "option_a": "announced",
+      "option_b": "announcing",
+      "option_c": "has announce",
+      "option_d": "were announcing",
+      "correct_option": "A",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 10,
+    "fields": {
+      "category": 2,
+      "text": "Which word is spelled correctly?",
+      "option_a": "Accomodate",
+      "option_b": "Acommodate",
+      "option_c": "Accommodate",
+      "option_d": "Acomodate",
+      "correct_option": "C",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 11,
+    "fields": {
+      "category": 3,
+      "text": "If a shirt costs \u20b9800 after a 20% discount, what was the original price?",
+      "option_a": "\u20b9960",
+      "option_b": "\u20b91000",
+      "option_c": "\u20b91100",
+      "option_d": "\u20b9900",
+      "correct_option": "B",
+      "difficulty": "MEDIUM",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 12,
+    "fields": {
+      "category": 3,
+      "text": "A train travels 120 km in 2 hours. What is its speed in m/s?",
+      "option_a": "16.67 m/s",
+      "option_b": "20 m/s",
+      "option_c": "33.33 m/s",
+      "option_d": "60 m/s",
+      "correct_option": "A",
+      "difficulty": "MEDIUM",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 13,
+    "fields": {
+      "category": 3,
+      "text": "What is 15% of 240?",
+      "option_a": "32",
+      "option_b": "36",
+      "option_c": "34",
+      "option_d": "38",
+      "correct_option": "B",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 14,
+    "fields": {
+      "category": 3,
+      "text": "The ratio of boys to girls in a class is 3:5. If there are 40 students, how many are boys?",
+      "option_a": "12",
+      "option_b": "15",
+      "option_c": "18",
+      "option_d": "20",
+      "correct_option": "B",
+      "difficulty": "MEDIUM",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 15,
+    "fields": {
+      "category": 3,
+      "text": "A sum of \u20b95000 is invested at 10% simple interest. What is the interest after 3 years?",
+      "option_a": "\u20b91000",
+      "option_b": "\u20b91500",
+      "option_c": "\u20b92000",
+      "option_d": "\u20b91200",
+      "correct_option": "B",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 16,
+    "fields": {
+      "category": 4,
+      "text": "What does HTML stand for?",
+      "option_a": "Hyper Text Markup Language",
+      "option_b": "High Tech Modern Language",
+      "option_c": "Hyper Transfer Markup Language",
+      "option_d": "Home Tool Markup Language",
+      "correct_option": "A",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 17,
+    "fields": {
+      "category": 4,
+      "text": "Which data structure uses LIFO (Last In, First Out)?",
+      "option_a": "Queue",
+      "option_b": "Array",
+      "option_c": "Stack",
+      "option_d": "Linked List",
+      "correct_option": "C",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 18,
+    "fields": {
+      "category": 4,
+      "text": "What is the time complexity of binary search?",
+      "option_a": "O(n)",
+      "option_b": "O(log n)",
+      "option_c": "O(n\u00b2)",
+      "option_d": "O(1)",
+      "correct_option": "B",
+      "difficulty": "MEDIUM",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 19,
+    "fields": {
+      "category": 4,
+      "text": "Which protocol is used for secure web communication?",
+      "option_a": "HTTP",
+      "option_b": "FTP",
+      "option_c": "HTTPS",
+      "option_d": "SMTP",
+      "correct_option": "C",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 20,
+    "fields": {
+      "category": 4,
+      "text": "In OOP, what is encapsulation?",
+      "option_a": "Inheriting from a parent class",
+      "option_b": "Bundling data and methods that operate on that data",
+      "option_c": "Having multiple forms of a function",
+      "option_d": "Creating abstract classes",
+      "correct_option": "B",
+      "difficulty": "MEDIUM",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 21,
+    "fields": {
+      "category": 4,
+      "text": "Which SQL command is used to retrieve data?",
+      "option_a": "GET",
+      "option_b": "FETCH",
+      "option_c": "SELECT",
+      "option_d": "RETRIEVE",
+      "correct_option": "C",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 22,
+    "fields": {
+      "category": 4,
+      "text": "What does API stand for?",
+      "option_a": "Application Programming Interface",
+      "option_b": "Advanced Program Integration",
+      "option_c": "Application Process Integration",
+      "option_d": "Automated Programming Interface",
+      "correct_option": "A",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 23,
+    "fields": {
+      "category": 4,
+      "text": "Which of the following is NOT a Python data type?",
+      "option_a": "List",
+      "option_b": "Dictionary",
+      "option_c": "Array",
+      "option_d": "Tuple",
+      "correct_option": "C",
+      "difficulty": "MEDIUM",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 24,
+    "fields": {
+      "category": 4,
+      "text": "What is the purpose of version control systems like Git?",
+      "option_a": "To compile code faster",
+      "option_b": "To track changes in source code over time",
+      "option_c": "To debug applications",
+      "option_d": "To deploy applications",
+      "correct_option": "B",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 25,
+    "fields": {
+      "category": 4,
+      "text": "In databases, what is normalization?",
+      "option_a": "Adding redundant data",
+      "option_b": "Organizing data to reduce redundancy",
+      "option_c": "Encrypting data",
+      "option_d": "Backing up data",
+      "correct_option": "B",
+      "difficulty": "MEDIUM",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 26,
+    "fields": {
+      "category": 5,
+      "text": "Which Indian organization is responsible for space research?",
+      "option_a": "DRDO",
+      "option_b": "ISRO",
+      "option_c": "BARC",
+      "option_d": "CSIR",
+      "correct_option": "B",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 27,
+    "fields": {
+      "category": 5,
+      "text": "What does GDP stand for?",
+      "option_a": "Gross Domestic Product",
+      "option_b": "General Development Plan",
+      "option_c": "Global Distribution Protocol",
+      "option_d": "Gross Development Product",
+      "correct_option": "A",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 28,
+    "fields": {
+      "category": 5,
+      "text": "UPI payment system was developed by:",
+      "option_a": "RBI",
+      "option_b": "NPCI",
+      "option_c": "SBI",
+      "option_d": "SEBI",
+      "correct_option": "B",
+      "difficulty": "MEDIUM",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 29,
+    "fields": {
+      "category": 6,
+      "text": "When solving problems, you prefer to:",
+      "option_a": "Follow established procedures",
+      "option_b": "Think of creative new approaches",
+      "option_c": "Collaborate with a team",
+      "option_d": "Research thoroughly before acting",
+      "correct_option": "B",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 30,
+    "fields": {
+      "category": 6,
+      "text": "Which work environment appeals to you most?",
+      "option_a": "Structured corporate office",
+      "option_b": "Flexible startup culture",
+      "option_c": "Research laboratory",
+      "option_d": "Outdoor/field work",
+      "correct_option": "B",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 31,
+    "fields": {
+      "category": 6,
+      "text": "When learning something new, you prefer:",
+      "option_a": "Watching video tutorials",
+      "option_b": "Reading documentation",
+      "option_c": "Hands-on practice",
+      "option_d": "Attending lectures",
+      "correct_option": "C",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "aptitude.question",
+    "pk": 32,
+    "fields": {
+      "category": 6,
+      "text": "Your ideal project involves:",
+      "option_a": "Analyzing data and finding patterns",
+      "option_b": "Building and creating things",
+      "option_c": "Managing and leading people",
+      "option_d": "Writing and communicating ideas",
+      "correct_option": "B",
+      "difficulty": "EASY",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  }
+]

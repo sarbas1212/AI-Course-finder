@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Test Result{% endblock %}
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <!-- Score Card -->
+            <div class="nx-panel mb-4 text-center" style="padding: 2.5rem 2rem; animation: fadeInUp 0.6s var(--ease-out) both;">
+                <h3 class="fw-bold mb-3" style="font-size: 1.125rem;">Test Results — Attempt #{{ result.attempt_number }}</h3>
+                <div class="fw-bold gradient-text mb-2" style="font-size: 3.5rem; letter-spacing: -0.03em;">{{ result.total_score }}%</div>
+                <p style="color: var(--text-muted); font-size: 0.875rem;">{{ result.correct_answers }} correct out of {{ result.total_questions }} questions</p>
+                {% if result.time_taken_seconds %}
+                <small style="color: var(--text-muted); font-size: 0.775rem;">
+                    <i class="bi bi-clock me-1"></i>
+                    Time: {{ result.time_taken_seconds|floatformat:0 }}s
+                </small>
+                {% endif %}
+            </div>
+
+            <!-- Category Scores -->
+            <div class="nx-panel mb-4">
+                <div class="nx-panel-header">
+                    <span class="nx-panel-title"><i class="bi bi-bar-chart-fill me-2" style="color: var(--primary);"></i>Category Breakdown</span>
+                </div>
+                {% for cat, score in result.category_scores.items %}
+                <div class="mb-3 mt-2">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="fw-medium" style="font-size: 0.8125rem;">{{ cat }}</span>
+                        <span class="fw-bold" style="font-size: 0.8125rem;">{{ score }}%</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar {% if score >= 80 %}bg-success{% elif score >= 50 %}bg-warning{% else %}bg-danger{% endif %}"
+                             style="width: {{ score }}%;"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Answer Review -->
+            <div class="nx-panel mb-4">
+                <div class="nx-panel-header">
+                    <span class="nx-panel-title"><i class="bi bi-list-check me-2" style="color: var(--success);"></i>Answer Review</span>
+                </div>
+                {% for answer in answers %}
+                <div class="py-3 ps-3 mt-1" style="border-bottom: 1px solid var(--border); border-left: 3px solid {% if answer.is_correct %}var(--success){% else %}var(--danger){% endif %};">
+                    <div class="d-flex justify-content-between align-items-start mb-1">
+                        <span class="badge" style="background: var(--bg-surface-overlay); color: var(--text-muted); font-size: 0.6rem;">{{ answer.question.category.name }}</span>
+                        {% if answer.is_correct %}
+                        <span class="badge" style="background: var(--success); font-size: 0.6rem;"><i class="bi bi-check-lg"></i> Correct</span>
+                        {% else %}
+                        <span class="badge" style="background: var(--danger); font-size: 0.6rem;"><i class="bi bi-x-lg"></i> Wrong</span>
+                        {% endif %}
+                    </div>
+                    <p class="fw-medium mb-1" style="font-size: 0.8125rem; color: var(--text-primary);">{{ answer.question.text }}</p>
+                    <small style="color: var(--text-muted); font-size: 0.75rem;">
+                        Your answer: <strong>{{ answer.selected_option }}</strong>
+                        {% if not answer.is_correct %} | Correct: <strong style="color: var(--success);">{{ answer.question.correct_option }}</strong>{% endif %}
+                    </small>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'ai_engine:generate' %}" class="btn btn-accent px-4" style="border-radius: var(--radius-md);">
+                    <i class="bi bi-magic me-2"></i>Get AI Recommendations
+                </a>
+                <a href="{% url 'aptitude:history' %}" class="btn btn-outline-secondary px-4" style="border-radius: var(--radius-md);">
+                    <i class="bi bi-clock-history me-2"></i>View History
+                </a>
+                <a href="{% url 'aptitude:start' %}" class="btn btn-outline-primary px-4" style="border-radius: var(--radius-md);">
+                    <i class="bi bi-arrow-repeat me-2"></i>Retake Test
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

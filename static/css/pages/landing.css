@@ -1,0 +1,247 @@
+/* ═══════════════════════════════════════════════════════════════════
+   CareerAI — Nexus · Landing Page Styles
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Hero */
+.nx-hero {
+    padding: 6rem 0 5rem;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Dot grid pattern */
+.nx-hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(79, 156, 249, 0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 100%);
+}
+
+/* Ambient glow — single, subtle */
+.nx-hero-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79, 156, 249, 0.08) 0%, transparent 70%);
+    top: 10%;
+    right: -5%;
+    pointer-events: none;
+}
+
+.nx-hero-title {
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+}
+
+.nx-hero-subtitle {
+    font-size: 1.0625rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    max-width: 480px;
+    line-height: 1.7;
+}
+
+.nx-hero-cta .btn {
+    padding: 0.75rem 2rem;
+    font-size: 0.9375rem;
+    border-radius: var(--radius-md);
+}
+
+/* Dashboard preview mockup */
+.nx-hero-preview {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-xl);
+    transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
+    transition: transform 0.5s var(--ease-out);
+    animation: fadeInUp 0.8s var(--ease-out) 0.3s both;
+}
+.nx-hero-preview:hover {
+    transform: perspective(1200px) rotateY(-1deg) rotateX(0deg);
+}
+
+.nx-mock-bar {
+    padding: 0.875rem 1rem;
+    background: var(--bg-surface-raised);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.nx-mock-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.nx-mock-body {
+    padding: 1.25rem;
+    background: var(--bg-surface);
+}
+
+/* Hero stat pills */
+.nx-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.875rem;
+    background: var(--bg-surface-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* ─── Feature cards ────────────────────────────────────────────── */
+.nx-features { padding: 5rem 0; }
+
+.nx-feature-card {
+    padding: 2rem 1.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    height: 100%;
+    transition: all 0.3s var(--ease-out);
+    position: relative;
+}
+.nx-feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--primary);
+    transition: height 0.3s var(--ease-out);
+    border-radius: 0 0 2px 0;
+}
+.nx-feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-md);
+}
+.nx-feature-card:hover::before {
+    height: 100%;
+}
+
+.nx-feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+    transition: transform 0.3s var(--ease-spring);
+}
+.nx-feature-card:hover .nx-feature-icon {
+    transform: scale(1.08);
+}
+
+/* ─── How it works ─────────────────────────────────────────────── */
+.nx-steps { padding: 5rem 0; }
+
+.nx-step-number {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.125rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.nx-step-connector {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), transparent);
+    opacity: 0.15;
+    margin: 0 -8px;
+}
+
+/* ─── Section header pattern ───────────────────────────────────── */
+.nx-section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-raised);
+    border: 1px solid var(--border);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.875rem;
+}
+
+.nx-section-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.75rem;
+}
+
+/* ─── CTA ──────────────────────────────────────────────────────── */
+.nx-cta {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--bg-surface-raised);
+    border: 1px solid var(--border);
+    padding: 3.5rem 2rem;
+    text-align: center;
+}
+.nx-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 200px;
+    background: radial-gradient(ellipse, rgba(79, 156, 249, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* ─── Explain cards ────────────────────────────────────────────── */
+.nx-explain-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.nx-explain-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-3px);
+}
+
+/* ─── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .nx-hero { padding: 3rem 0 2rem; min-height: auto; }
+    .nx-hero-title { font-size: 2rem; }
+    .nx-hero-subtitle { font-size: 0.9375rem; }
+    .nx-hero-preview { transform: none; }
+    .nx-step-connector { display: none; }
+}

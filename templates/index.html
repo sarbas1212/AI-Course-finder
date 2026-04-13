@@ -1,0 +1,244 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}AI-Powered Career Intelligence System{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/pages/landing.css' %}">
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    body { padding-top: var(--navbar-height); }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- ═══ HERO SECTION ═══ -->
+<section class="nx-hero">
+    <div class="nx-hero-pattern"></div>
+    <div class="nx-hero-glow"></div>
+
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0" style="animation: fadeInUp 0.7s var(--ease-out) both;">
+                <div class="nx-section-tag mb-3">
+                    <i class="bi bi-cpu-fill" style="color: var(--primary);"></i>
+                    POWERED BY ADVANCED AI
+                </div>
+                <h1 class="nx-hero-title">
+                    <span class="gradient-text">AI-Powered</span> Career<br>
+                    Intelligence<br>
+                    System.
+                </h1>
+                <p class="nx-hero-subtitle">
+                    Stop guessing your future. Our intelligent platform combines structured aptitude assessments, real-time market data, and advanced AI models to chart your career trajectory.
+                </p>
+                <div class="nx-hero-cta d-flex flex-wrap gap-3 mb-4">
+                    <a href="{% url 'accounts:register' %}" class="btn btn-accent d-inline-flex align-items-center">
+                        Start Your Journey <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                    <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary fw-medium">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Sign In
+                    </a>
+                </div>
+                
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <div class="nx-hero-pill"><i class="bi bi-check-circle-fill" style="color: var(--success);"></i> Free Assessments</div>
+                    <div class="nx-hero-pill"><i class="bi bi-check-circle-fill" style="color: var(--success);"></i> AI Roadmaps</div>
+                    <div class="nx-hero-pill"><i class="bi bi-check-circle-fill" style="color: var(--success);"></i> 24/7 AI Counselor</div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 position-relative">
+                <div class="nx-hero-preview">
+                    <div class="nx-mock-bar">
+                        <div class="nx-mock-dot" style="background: #F87171;"></div>
+                        <div class="nx-mock-dot" style="background: #FBBF24;"></div>
+                        <div class="nx-mock-dot" style="background: #34D399;"></div>
+                        <span style="font-size: 0.65rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; margin-left: 8px;">CareerAI Intelligence</span>
+                    </div>
+                    <div class="nx-mock-body">
+                        <!-- Mock career result 1 -->
+                        <div class="d-flex align-items-center p-3 mb-2 rounded-3" style="background: var(--bg-surface-raised); border: 1px solid var(--border);">
+                            <div class="d-flex align-items-center justify-content-center me-3" style="width: 36px; height: 36px; border-radius: var(--radius-sm); background: var(--success-subtle); color: var(--success);">
+                                <i class="bi bi-graph-up"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0 fw-bold" style="font-size: 0.8rem;">Data Scientist</h6>
+                                <small style="color: var(--text-muted); font-size: 0.7rem;">98% Match · Quantitative score</small>
+                            </div>
+                            <span class="badge rounded-pill" style="background: var(--success-subtle); color: var(--success); font-size: 0.7rem;">98%</span>
+                        </div>
+                        <!-- Mock career result 2 -->
+                        <div class="d-flex align-items-center p-3 mb-2 rounded-3" style="background: var(--bg-surface-raised); border: 1px solid var(--border);">
+                            <div class="d-flex align-items-center justify-content-center me-3" style="width: 36px; height: 36px; border-radius: var(--radius-sm); background: var(--primary-subtle); color: var(--primary);">
+                                <i class="bi bi-code-slash"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0 fw-bold" style="font-size: 0.8rem;">Cloud Architect</h6>
+                                <small style="color: var(--text-muted); font-size: 0.7rem;">94% Match · Technical score</small>
+                            </div>
+                            <span class="badge rounded-pill" style="background: var(--primary-subtle); color: var(--primary); font-size: 0.7rem;">94%</span>
+                        </div>
+                        <!-- Generating animation -->
+                        <div class="p-3 rounded-3 text-center" style="background: var(--highlight-subtle); border: 1px solid rgba(139, 92, 246, 0.12);">
+                            <strong style="color: var(--highlight); font-size: 0.75rem;"><i class="bi bi-magic me-2"></i>Generating personalized roadmap...</strong>
+                            <div class="progress mt-2" style="height: 3px;">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%; background: var(--gradient-ai);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ FEATURES SECTION ═══ -->
+<section class="nx-features">
+    <div class="container">
+        <div class="text-center mb-5 nx-reveal">
+            <div class="nx-section-tag mx-auto">
+                <i class="bi bi-layers-fill" style="color: var(--primary);"></i> PLATFORM FEATURES
+            </div>
+            <h2 class="nx-section-title">Everything You Need to<br><span class="gradient-text">Navigate Your Career</span></h2>
+            <p style="color: var(--text-muted); max-width: 520px; margin: 0 auto; font-size: 0.875rem;">A data-driven approach to eliminate uncertainty and build a concrete career blueprint, powered by advanced AI.</p>
+        </div>
+        
+        <div class="row g-4 pt-2">
+            <div class="col-md-6 col-lg-3 nx-reveal">
+                <div class="nx-feature-card">
+                    <div class="nx-feature-icon" style="background: var(--primary-subtle); color: var(--primary);">
+                        <i class="bi bi-clipboard2-data-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2" style="font-size: 0.9375rem;">Multi-Domain Aptitude</h5>
+                    <p style="color: var(--text-muted); font-size: 0.775rem; margin-bottom: 0; line-height: 1.6;">Targeted assessments across Logical, Verbal, Quantitative, and Technical domains with instant scoring.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 nx-reveal">
+                <div class="nx-feature-card">
+                    <div class="nx-feature-icon" style="background: var(--accent-subtle); color: var(--accent);">
+                        <i class="bi bi-cpu-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2" style="font-size: 0.9375rem;">AI-Powered Analysis</h5>
+                    <p style="color: var(--text-muted); font-size: 0.775rem; margin-bottom: 0; line-height: 1.6;">Advanced LLM processes your scores to uncover hidden skill adjacencies and structural capability gaps.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 nx-reveal">
+                <div class="nx-feature-card">
+                    <div class="nx-feature-icon" style="background: var(--success-subtle); color: var(--success);">
+                        <i class="bi bi-signpost-split-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2" style="font-size: 0.9375rem;">Phased Roadmaps</h5>
+                    <p style="color: var(--text-muted); font-size: 0.775rem; margin-bottom: 0; line-height: 1.6;">Multi-phase career trajectory with exact certifications, exams, and priority milestones in a timeline.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 nx-reveal">
+                <div class="nx-feature-card">
+                    <div class="nx-feature-icon" style="background: var(--warning-subtle); color: var(--warning);">
+                        <i class="bi bi-chat-dots-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2" style="font-size: 0.9375rem;">24/7 AI Counselor</h5>
+                    <p style="color: var(--text-muted); font-size: 0.775rem; margin-bottom: 0; line-height: 1.6;">Context-aware virtual counselor for localized, personalized career advice based on your active profile.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="nx-steps">
+    <div class="container">
+        <div class="text-center mb-5 nx-reveal">
+            <div class="nx-section-tag mx-auto">
+                <i class="bi bi-arrow-right-circle-fill" style="color: var(--accent);"></i> HOW IT WORKS
+            </div>
+            <h2 class="nx-section-title">Three Steps to Your<br><span class="gradient-text">Ideal Career</span></h2>
+        </div>
+
+        <div class="row g-4 align-items-center justify-content-center nx-reveal">
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="nx-step-number mx-auto mb-3">1</div>
+                <h5 class="fw-bold mb-2" style="font-size: 0.9375rem;">Take Assessment</h5>
+                <p style="color: var(--text-muted); font-size: 0.775rem; line-height: 1.6;">Complete multi-domain aptitude tests across key skill categories.</p>
+            </div>
+            <div class="col-lg-1 d-none d-lg-flex align-items-center justify-content-center">
+                <div class="nx-step-connector"></div>
+            </div>
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="nx-step-number mx-auto mb-3">2</div>
+                <h5 class="fw-bold mb-2" style="font-size: 0.9375rem;">AI Analyzes Data</h5>
+                <p style="color: var(--text-muted); font-size: 0.775rem; line-height: 1.6;">Our AI processes scores, market data, and profile to generate insights.</p>
+            </div>
+            <div class="col-lg-1 d-none d-lg-flex align-items-center justify-content-center">
+                <div class="nx-step-connector"></div>
+            </div>
+            <div class="col-lg-3 col-md-6 text-center">
+                <div class="nx-step-number mx-auto mb-3">3</div>
+                <h5 class="fw-bold mb-2" style="font-size: 0.9375rem;">Get Your Roadmap</h5>
+                <p style="color: var(--text-muted); font-size: 0.775rem; line-height: 1.6;">Receive career paths, skill gaps, certifications, and phased action plan.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ AI EXPLAINABILITY ═══ -->
+<section style="padding: 5rem 0;">
+    <div class="container">
+        <div class="text-center mb-5 nx-reveal">
+            <div class="nx-section-tag mx-auto">
+                <i class="bi bi-lightbulb-fill" style="color: var(--warning);"></i> AI EXPLAINABILITY
+            </div>
+            <h2 class="nx-section-title">Transparent &<br><span class="gradient-text-ai">Explainable AI</span></h2>
+            <p style="color: var(--text-muted); max-width: 480px; margin: 0 auto; font-size: 0.875rem;">Every recommendation comes with clear reasoning, confidence scores, and detailed analysis.</p>
+        </div>
+
+        <div class="row g-4 nx-reveal">
+            <div class="col-md-4">
+                <div class="nx-explain-card">
+                    <div class="d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 48px; height: 48px; border-radius: 50%; background: var(--primary-subtle);">
+                        <i class="bi bi-bullseye" style="font-size: 1.25rem; color: var(--primary);"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2" style="font-size: 0.9375rem;">Confidence Scoring</h5>
+                    <p style="color: var(--text-muted); font-size: 0.775rem; margin-bottom: 0;">Each recommendation includes a confidence percentage showing how well it matches your profile.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="nx-explain-card">
+                    <div class="d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 48px; height: 48px; border-radius: 50%; background: var(--success-subtle);">
+                        <i class="bi bi-diagram-3-fill" style="font-size: 1.25rem; color: var(--success);"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2" style="font-size: 0.9375rem;">Skill Gap Analysis</h5>
+                    <p style="color: var(--text-muted); font-size: 0.775rem; margin-bottom: 0;">See exactly which skills you need to develop, with current vs. required proficiency levels.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="nx-explain-card">
+                    <div class="d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 48px; height: 48px; border-radius: 50%; background: var(--info-subtle);">
+                        <i class="bi bi-journal-text" style="font-size: 1.25rem; color: var(--info);"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2" style="font-size: 0.9375rem;">"Why This Suits You"</h5>
+                    <p style="color: var(--text-muted); font-size: 0.775rem; margin-bottom: 0;">AI provides structured reasoning explaining why each career path is recommended for you.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ CTA SECTION ═══ -->
+<section style="padding: 0 1rem 4rem;">
+    <div class="container">
+        <div class="nx-cta nx-reveal">
+            <div style="max-width: 520px; margin: 0 auto; position: relative; z-index: 1;">
+                <h2 class="fw-bold mb-3" style="font-size: 1.75rem; letter-spacing: -0.03em;">Ready to take control of your <span class="gradient-text">career?</span></h2>
+                <p class="mb-4" style="color: var(--text-muted); font-size: 0.9375rem;">Join students building their future with data-driven AI career intelligence.</p>
+                <a href="{% url 'accounts:register' %}" class="btn btn-accent btn-lg px-5" style="border-radius: var(--radius-md);">
+                    <i class="bi bi-rocket-takeoff me-2"></i>Create Free Account
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

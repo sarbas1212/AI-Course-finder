@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}My Recommendations{% endblock %}
+{% block page_breadcrumb %}My Recommendations{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/pages/ai.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="animation: fadeInUp 0.5s var(--ease-out) both;">
+        <div>
+            <h1 class="page-title mb-1">Recommendation History</h1>
+            <p class="page-subtitle mb-0">Your past AI career guidance reports</p>
+        </div>
+        <a href="{% url 'ai_engine:generate' %}" class="btn btn-accent px-4 py-2 d-flex align-items-center" style="font-size: 0.8125rem; border-radius: var(--radius-md);">
+            <i class="bi bi-magic me-2 fs-5"></i> Generate New
+        </a>
+    </div>
+
+    {% if recommendations %}
+    <div class="row g-3">
+        {% for rec in recommendations %}
+        <div class="col-md-6 col-xl-4">
+            <div class="card h-100 border-0 hover-elevate {% if rec.is_active %}{% endif %}" style="{% if rec.is_active %}border: 1px solid rgba(79, 156, 249, 0.25) !important;{% endif %}">
+                <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="nx-avatar nx-avatar-lg me-3" style="background: var(--gradient-ai);">
+                                <i class="bi bi-file-earmark-text text-white" style="font-size: 0.9rem;"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0" style="font-size: 0.875rem;">Version {{ rec.version }}</h6>
+                                <small style="color: var(--text-muted); font-size: 0.65rem;">{{ rec.created_at|date:"d M Y, H:i" }}</small>
+                            </div>
+                        </div>
+                        {% if rec.is_active %}
+                        <span class="badge" style="background: var(--success-subtle); color: var(--success); font-size: 0.6rem;">Active</span>
+                        {% else %}
+                        <span class="badge" style="background: var(--bg-surface-overlay); color: var(--text-muted); border: 1px solid var(--border); font-size: 0.6rem;">Archived</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3 flex-grow-1">
+                        <span class="nx-metric-label d-block mb-2">Top Matches</span>
+                        <div class="d-flex flex-wrap gap-1">
+                            {% if rec.get_career_paths %}
+                                {% for career in rec.get_career_paths|slice:":3" %}
+                                <span class="nx-tag">{{ career.name }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <span style="color: var(--text-muted); font-size: 0.775rem;">No careers extracted</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if rec.confidence_score %}
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1" style="font-size: 0.7rem;">
+                            <span style="color: var(--text-muted);">Confidence Score</span>
+                            <span class="fw-semibold">{{ rec.confidence_score }}%</span>
+                        </div>
+                        <div class="progress" style="height: 4px;">
+                            <div class="progress-bar" style="width: {{ rec.confidence_score }}%"></div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <a href="{% url 'ai_engine:recommendation_detail' pk=rec.pk %}" class="btn btn-outline-primary w-100" style="font-size: 0.775rem; border-radius: var(--radius-sm);">
+                        View Full Report
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="nx-empty-state rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border); padding: 4rem 2rem;">
+        <div class="nx-empty-icon" style="width: 72px; height: 72px; font-size: 1.75rem; background: var(--primary-subtle);">
+            <i class="bi bi-magic" style="color: var(--primary);"></i>
+        </div>
+        <h4 class="fw-bold mt-3">No recommendations yet</h4>
+        <p style="color: var(--text-muted); max-width: 380px; margin: 0 auto 1.25rem; font-size: 0.875rem;">Get personalized career paths, skill gap analysis, and a complete roadmap tailored to your profile.</p>
+        <a href="{% url 'ai_engine:generate' %}" class="btn btn-accent px-4 py-2 d-inline-flex align-items-center" style="border-radius: var(--radius-md);">
+            <i class="bi bi-stars me-2"></i> Generate First Report
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

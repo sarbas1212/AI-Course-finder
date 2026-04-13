@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}AI Monitoring{% endblock %}
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="animation: fadeInUp 0.5s var(--ease-out) both;">
+        <div>
+            <h3 class="fw-bold mb-1" style="font-size: 1.375rem;"><i class="bi bi-activity me-2" style="color: var(--info);"></i>AI Monitoring Panel</h3>
+            <p style="color: var(--text-muted); font-size: 0.775rem;" class="mb-0">Real-time AI system health and request logs</p>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-5">
+        <div class="col-md-3">
+            <div class="card stat-card border-0">
+                <div class="card-body text-center py-4">
+                    <div class="stat-icon mx-auto mb-2" style="background: var(--primary-subtle); color: var(--primary);">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0" style="font-size: 1.75rem;">{{ total }}</h3>
+                    <span class="nx-metric-label">Total Requests</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card border-0">
+                <div class="card-body text-center py-4">
+                    <div class="stat-icon mx-auto mb-2" style="background: var(--success-subtle); color: var(--success);">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0" style="font-size: 1.75rem; color: var(--success);">{{ success }}</h3>
+                    <span class="nx-metric-label">Successful</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card border-0">
+                <div class="card-body text-center py-4">
+                    <div class="stat-icon mx-auto mb-2" style="background: var(--danger-subtle); color: var(--danger);">
+                        <i class="bi bi-x-circle-fill"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0" style="font-size: 1.75rem; color: var(--danger);">{{ failed }}</h3>
+                    <span class="nx-metric-label">Failed</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card border-0">
+                <div class="card-body text-center py-4">
+                    <div class="stat-icon mx-auto mb-2" style="background: var(--info-subtle); color: var(--info);">
+                        <i class="bi bi-speedometer"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0" style="font-size: 1.75rem; color: var(--info);">{{ avg_latency }}ms</h3>
+                    <span class="nx-metric-label">Avg Latency</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Logs -->
+    <div class="nx-panel" style="padding: 0;">
+        <div class="p-3 pb-0">
+            <h5 class="fw-bold" style="font-size: 0.9375rem;">Request Logs (Latest 50)</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover table-sm align-middle mb-0">
+                <thead><tr><th class="ps-4">Time</th><th>User</th><th>Type</th><th>Status</th><th>Latency</th><th>Retries</th><th class="pe-4">Error</th></tr></thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td class="ps-4"><small style="font-size: 0.7rem; color: var(--text-muted);">{{ log.created_at|date:"d/m H:i:s" }}</small></td>
+                        <td style="font-size: 0.8125rem;">{{ log.user.username|default:"—" }}</td>
+                        <td><span class="badge" style="background: var(--info-subtle); color: var(--info); font-size: 0.55rem;">{{ log.request_type }}</span></td>
+                        <td><span class="badge" style="{% if log.status == 'SUCCESS' %}background: var(--success); color: #fff;{% elif log.status == 'TIMEOUT' %}background: var(--warning); color: #fff;{% else %}background: var(--danger); color: #fff;{% endif %} font-size: 0.55rem;">{{ log.status }}</span></td>
+                        <td style="font-size: 0.775rem;">{% if log.latency_ms %}{{ log.latency_ms }}ms{% else %}—{% endif %}</td>
+                        <td style="font-size: 0.775rem;">{{ log.retry_count }}</td>
+                        <td class="pe-4"><small style="color: var(--danger); font-size: 0.65rem;">{{ log.error_message|truncatewords:8 }}</small></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

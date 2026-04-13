@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Aptitude Scores{% endblock %}
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="animation: fadeInUp 0.5s var(--ease-out) both;">
+        <div>
+            <h3 class="fw-bold mb-1" style="font-size: 1.375rem;"><i class="bi bi-bar-chart-fill me-2" style="color: var(--info);"></i>Aptitude Scores</h3>
+            <p style="color: var(--text-muted); font-size: 0.775rem;" class="mb-0">All student aptitude test results</p>
+        </div>
+        <a href="{% url 'admin_panel:export_scores_csv' %}" class="btn btn-outline-success btn-sm px-3" style="font-size: 0.7rem; border-radius: var(--radius-sm);"><i class="bi bi-download me-1"></i>Export CSV</a>
+    </div>
+    <div class="nx-panel" style="padding: 0;">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th class="ps-4">Student</th><th>Attempt</th><th>Score</th><th>Correct</th><th class="pe-4">Date</th></tr></thead>
+                <tbody>
+                    {% for r in results %}
+                    <tr>
+                        <td class="fw-semibold ps-4" style="font-size: 0.8125rem;">{{ r.user.username }}</td>
+                        <td><span class="badge" style="background: var(--primary-subtle); color: var(--primary); font-size: 0.6rem;">#{{ r.attempt_number }}</span></td>
+                        <td><strong>{{ r.total_score }}%</strong></td>
+                        <td style="color: var(--text-secondary); font-size: 0.8125rem;">{{ r.correct_answers }}/{{ r.total_questions }}</td>
+                        <td style="color: var(--text-muted); font-size: 0.775rem;" class="pe-4">{{ r.completed_at|date:"d M Y, H:i" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+{% block page_breadcrumb %}Dashboard{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <!-- Page Header -->
+    <div class="row align-items-center mb-4" style="animation: fadeInUp 0.5s var(--ease-out) both;">
+        <div class="col-md-8">
+            <h1 class="page-title">Welcome back, <span class="gradient-text">{{ user.first_name|default:user.username }}</span> 👋</h1>
+            <p class="page-subtitle mb-0">Here's what's happening with your career progression today.</p>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+            <a href="{% url 'ai_engine:generate' %}" class="btn btn-accent px-4 py-2 fw-semibold d-inline-flex align-items-center" style="border-radius: var(--radius-md);">
+                <i class="bi bi-stars me-2"></i> Get Recommendations
+            </a>
+        </div>
+    </div>
+
+    <!-- AI Insight of the Day -->
+    <div class="nx-ai-insight mb-4">
+        <div class="nx-ai-insight-icon">
+            <i class="bi bi-lightbulb-fill"></i>
+        </div>
+        <div>
+            <div style="font-size: 0.6875rem; font-weight: 700; color: var(--highlight); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem;">AI Insight</div>
+            <p style="color: var(--text-secondary); font-size: 0.8125rem; margin-bottom: 0; line-height: 1.6;">
+                {% if latest_result %}Based on your latest assessment score of {{ latest_result.total_score }}%, our AI recommends focusing on skill development to unlock higher-matching career paths.{% else %}Complete your first aptitude test to receive personalized AI insights tailored to your career goals.{% endif %}
+            </p>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card border-0 h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-icon" style="background: var(--primary-subtle); color: var(--primary);">
+                        <i class="bi bi-person-badge-fill"></i>
+                    </div>
+                    <span class="badge" style="background: var(--bg-surface-overlay); color: var(--text-muted); font-size: 0.575rem;">PROFILE</span>
+                </div>
+                <div class="nx-metric">
+                    <span class="nx-metric-label">Profile Status</span>
+                    <span class="nx-metric-value" style="font-size: 1.25rem;">
+                        {% if profile.qualification %}Complete{% else %}Incomplete{% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card border-0 h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-icon" style="background: var(--success-subtle); color: var(--success);">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <span class="badge" style="background: var(--bg-surface-overlay); color: var(--text-muted); font-size: 0.575rem;">SCORE</span>
+                </div>
+                <div class="nx-metric">
+                    <span class="nx-metric-label">Latest Score</span>
+                    <span class="nx-metric-value" style="font-size: 1.25rem;">
+                        {% if latest_result %}{{ latest_result.total_score }}%{% else %}—{% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card border-0 h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-icon" style="background: var(--warning-subtle); color: var(--warning);">
+                        <i class="bi bi-trophy-fill"></i>
+                    </div>
+                    <span class="badge" style="background: var(--bg-surface-overlay); color: var(--text-muted); font-size: 0.575rem;">SKILLS</span>
+                </div>
+                <div class="nx-metric">
+                    <span class="nx-metric-label">Skill Progress</span>
+                    <span class="nx-metric-value" style="font-size: 1.25rem;">{{ completed_skills }}/{{ total_skills }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card stat-card border-0 h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-icon" style="background: var(--accent-subtle); color: var(--accent);">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <span class="badge" style="background: var(--bg-surface-overlay); color: var(--text-muted); font-size: 0.575rem;">AI</span>
+                </div>
+                <div class="nx-metric">
+                    <span class="nx-metric-label">Active AI Run</span>
+                    <span class="nx-metric-value" style="font-size: 1.25rem;">
+                        {% if active_recommendation %}v{{ active_recommendation.version }}{% else %}—{% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <!-- Profile Details -->
+        <div class="col-lg-7">
+            <div class="nx-panel h-100">
+                <div class="nx-panel-header">
+                    <span class="nx-panel-title">Profile Overview</span>
+                    <a href="{% url 'student:profile_edit' %}" class="btn btn-sm btn-outline-primary" style="font-size: 0.7rem; border-radius: var(--radius-sm);">Edit Profile</a>
+                </div>
+                {% if profile.qualification %}
+                <div class="row mt-1">
+                    <div class="col-md-6 mb-3">
+                        <div class="nx-metric">
+                            <span class="nx-metric-label">Qualification</span>
+                            <span style="font-size: 0.9375rem; font-weight: 600; color: var(--text-primary);">{{ profile.qualification }}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="nx-metric">
+                            <span class="nx-metric-label">Stream</span>
+                            <span style="font-size: 0.9375rem; font-weight: 600; color: var(--text-primary);">{{ profile.stream|default:"Not set" }}</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="nx-metric">
+                            <span class="nx-metric-label">Key Areas of Interest</span>
+                            <div class="d-flex flex-wrap gap-2 mt-1">
+                                {% for interest in profile.get_interests_display|slice:"," %}
+                                    <span class="nx-tag">{{ profile.get_interests_display }}</span>
+                                {% endfor %}
+                                <span class="nx-tag">{{ profile.get_interests_display }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="nx-empty-state">
+                    <div class="nx-empty-icon">
+                        <i class="bi bi-person-x"></i>
+                    </div>
+                    <h5 class="fw-semibold mb-2" style="font-size: 0.9375rem;">No profile data found</h5>
+                    <p style="color: var(--text-muted); font-size: 0.8125rem;" class="mb-3">Complete your profile to unlock personalized AI career recommendations.</p>
+                    <a href="{% url 'student:profile_edit' %}" class="btn btn-accent px-4" style="border-radius: var(--radius-md);">Complete Profile Setup</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="col-lg-5">
+            <div class="nx-panel h-100">
+                <div class="nx-panel-header">
+                    <span class="nx-panel-title">Quick Actions</span>
+                </div>
+                <div class="d-grid gap-2 mt-1">
+                    <a href="{% url 'aptitude:start' %}" class="nx-action-item text-decoration-none">
+                        <div class="stat-icon me-3" style="background: var(--primary-subtle); color: var(--primary);">
+                            <i class="bi bi-pencil-square"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <span class="d-block fw-semibold" style="font-size: 0.8125rem; color: var(--text-primary);">Take Aptitude Test</span>
+                            <small style="color: var(--text-muted); font-size: 0.7rem;">Assess your current skills</small>
+                        </div>
+                        <i class="bi bi-arrow-right action-arrow"></i>
+                    </a>
+                    <a href="{% url 'ai_engine:chatbot' %}" class="nx-action-item text-decoration-none">
+                        <div class="stat-icon me-3" style="background: var(--accent-subtle); color: var(--accent);">
+                            <i class="bi bi-chat-dots-fill"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <span class="d-block fw-semibold" style="font-size: 0.8125rem; color: var(--text-primary);">AI Counselor Session</span>
+                            <small style="color: var(--text-muted); font-size: 0.7rem;">Chat about career concerns</small>
+                        </div>
+                        <i class="bi bi-arrow-right action-arrow"></i>
+                    </a>
+                    <a href="{% url 'market_data:career_list' %}" class="nx-action-item text-decoration-none">
+                        <div class="stat-icon me-3" style="background: var(--success-subtle); color: var(--success);">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <span class="d-block fw-semibold" style="font-size: 0.8125rem; color: var(--text-primary);">Market Trends</span>
+                            <small style="color: var(--text-muted); font-size: 0.7rem;">Explore industry demand</small>
+                        </div>
+                        <i class="bi bi-arrow-right action-arrow"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Section -->
+    <div class="row g-4">
+        {% if active_recommendation %}
+        <div class="col-lg-8">
+            <div class="nx-panel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-1" style="font-size: 0.875rem;">Latest Recommendation</h5>
+                        <p style="color: var(--text-muted); font-size: 0.7rem;" class="mb-0">Generated on {{ active_recommendation.created_at|date }}</p>
+                    </div>
+                    <a href="{% url 'ai_engine:recommendation_detail' pk=active_recommendation.pk %}" class="btn btn-outline-primary btn-sm" style="font-size: 0.7rem; border-radius: var(--radius-sm);">View Full Details</a>
+                </div>
+                
+                <div class="row g-3">
+                    {% for career in active_recommendation.get_career_paths|slice:":3" %}
+                    <div class="col-md-4">
+                        <div class="card h-100" style="background: var(--bg-surface-raised); border: 1px solid var(--border);">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="fw-bold mb-0" style="font-size: 0.8rem;">{{ career.name }}</h6>
+                                    <span class="badge rounded-pill" style="background: var(--success-subtle); color: var(--success); font-size: 0.65rem;">{{ career.match_score }}%</span>
+                                </div>
+                                <p style="color: var(--text-muted); font-size: 0.7rem; line-height: 1.5; margin-bottom: 0;">{{ career.description|truncatewords:15 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if total_skills > 0 %}
+        <div class="col-lg-4">
+            <div class="nx-panel h-100">
+                <h5 class="fw-bold mb-3" style="font-size: 0.875rem;">Skill Progress</h5>
+                
+                <div class="d-flex align-items-center justify-content-center py-3">
+                    <div class="circular-progress" style="--progress: {{ progress_pct }}%; width: 100px; height: 100px;">
+                        <span class="fs-4">{{ progress_pct }}%</span>
+                        <style>
+                            .circular-progress::before { width: 82px; height: 82px; }
+                        </style>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-2">
+                    <p style="color: var(--text-muted); font-size: 0.8rem;" class="fw-medium">{{ completed_skills }} out of {{ total_skills }} target skills completed</p>
+                    <a href="{% url 'student:skill_progress' %}" class="btn btn-sm btn-accent mt-1 px-4" style="font-size: 0.75rem; border-radius: var(--radius-sm);">Manage Skills</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

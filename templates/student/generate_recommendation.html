@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Generate Recommendations{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/pages/ai.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="nx-panel text-center" style="padding: 3rem 2rem; animation: fadeInUp 0.6s var(--ease-out) both;">
+                <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px; border-radius: 50%; background: var(--gradient-ai);">
+                    <i class="bi bi-magic text-white" style="font-size: 1.75rem;"></i>
+                </div>
+                <h3 class="fw-bold" style="font-size: 1.375rem;">AI Career Recommendations</h3>
+                <p style="color: var(--text-muted); font-size: 0.8125rem;" class="mb-4">
+                    Our AI will analyze your profile, aptitude scores, and skills to generate
+                    personalized career recommendations with a structured roadmap.
+                </p>
+
+                <div class="nx-info-panel mb-4 text-start" style="max-width: 560px; margin: 0 auto;">
+                    <h6 class="fw-bold mb-3" style="font-size: 0.8125rem;">What you'll get:</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2 d-flex align-items-center" style="font-size: 0.775rem;"><i class="bi bi-check-circle-fill me-2" style="color: var(--success);"></i>Top career paths with match scores</li>
+                                <li class="mb-2 d-flex align-items-center" style="font-size: 0.775rem;"><i class="bi bi-check-circle-fill me-2" style="color: var(--success);"></i>Skill gap analysis</li>
+                                <li class="mb-2 d-flex align-items-center" style="font-size: 0.775rem;"><i class="bi bi-check-circle-fill me-2" style="color: var(--success);"></i>Recommended certifications</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2 d-flex align-items-center" style="font-size: 0.775rem;"><i class="bi bi-check-circle-fill me-2" style="color: var(--success);"></i>Step-by-step roadmap</li>
+                                <li class="mb-2 d-flex align-items-center" style="font-size: 0.775rem;"><i class="bi bi-check-circle-fill me-2" style="color: var(--success);"></i>Relevant entrance exams</li>
+                                <li class="mb-2 d-flex align-items-center" style="font-size: 0.775rem;"><i class="bi bi-check-circle-fill me-2" style="color: var(--success);"></i>"Why this suits you" explanation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <form method="post" id="generate-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-accent btn-lg px-5" id="generate-btn" style="font-size: 0.9375rem; border-radius: var(--radius-md);">
+                        <i class="bi bi-stars me-2"></i>Generate Recommendations
+                    </button>
+                </form>
+
+                <div class="mt-4" id="loading-msg" style="display:none;">
+                    <div class="nx-analyzing">
+                        <div class="nx-analyzing-spinner"></div>
+                        <span style="color: var(--primary); font-weight: 500; font-size: 0.8125rem;">AI is analyzing your data... This may take 15-30 seconds.</span>
+                    </div>
+                </div>
+
+                {% include 'components/ai_disclaimer.html' %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.getElementById('generate-form').addEventListener('submit', function() {
+    document.getElementById('generate-btn').disabled = true;
+    document.getElementById('generate-btn').innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+    document.getElementById('loading-msg').style.display = 'block';
+});
+</script>
+{% endblock %}

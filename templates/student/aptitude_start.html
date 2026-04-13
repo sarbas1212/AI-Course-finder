@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Aptitude Test{% endblock %}
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="nx-panel text-center" style="padding: 3rem 2rem; animation: fadeInUp 0.6s var(--ease-out) both;">
+                <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px; border-radius: 50%; background: var(--gradient-brand);">
+                    <i class="bi bi-clipboard2-check-fill text-white" style="font-size: 1.75rem;"></i>
+                </div>
+                <h3 class="fw-bold" style="font-size: 1.375rem;">Aptitude Assessment</h3>
+                <p style="color: var(--text-muted); font-size: 0.8125rem;" class="mb-4">Test your skills across multiple categories to get personalized career recommendations.</p>
+
+                <div class="row g-3 mb-4" style="max-width: 500px; margin: 0 auto;">
+                    <div class="col-md-4">
+                        <div class="card border-0" style="background: var(--bg-surface-raised); border: 1px solid var(--border) !important;">
+                            <div class="card-body text-center p-3">
+                                <h4 class="fw-bold gradient-text mb-0" style="font-size: 1.75rem;">{{ total_questions }}</h4>
+                                <span class="nx-metric-label">Questions</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0" style="background: var(--bg-surface-raised); border: 1px solid var(--border) !important;">
+                            <div class="card-body text-center p-3">
+                                <h4 class="fw-bold gradient-text mb-0" style="font-size: 1.75rem;">{{ categories|length }}</h4>
+                                <span class="nx-metric-label">Categories</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0" style="background: var(--bg-surface-raised); border: 1px solid var(--border) !important;">
+                            <div class="card-body text-center p-3">
+                                <h4 class="fw-bold gradient-text mb-0" style="font-size: 1.75rem;">{{ previous_attempts }}</h4>
+                                <span class="nx-metric-label">Previous</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4 text-start" style="max-width: 500px; margin: 0 auto;">
+                    <h6 class="fw-bold mb-2" style="font-size: 0.8125rem;">Categories covered:</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for cat in categories %}
+                        <span class="nx-tag"><i class="bi bi-check-circle me-1" style="color: var(--primary);"></i>{{ cat }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <a href="{% url 'aptitude:take_test' %}" class="btn btn-accent btn-lg px-5" style="border-radius: var(--radius-md);">
+                    <i class="bi bi-play-fill me-2"></i>Start Test
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

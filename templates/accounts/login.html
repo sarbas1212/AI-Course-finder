@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Login{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/pages/ai.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="card border-0" style="max-width: 420px; width: 100%; box-shadow: var(--shadow-xl); animation: fadeInUp 0.6s var(--ease-out) both; position: relative; z-index:1;">
+        <div class="card-body p-5">
+            <div class="text-center mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--gradient-brand);">
+                    <i class="bi bi-stars text-white" style="font-size: 1.25rem;"></i>
+                </div>
+                <h2 class="fw-bold mt-2" style="font-size: 1.375rem;">Welcome Back</h2>
+                <p style="color: var(--text-muted); font-size: 0.8125rem;">Sign in to your CareerAI account</p>
+            </div>
+
+            <form method="post" id="login-form">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label fw-medium" style="font-size: 0.775rem;">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                    <div style="color: var(--danger); font-size: 0.7rem;" class="mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger py-2" style="font-size: 0.775rem;">
+                    {% for error in form.non_field_errors %}
+                    <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <button type="submit" class="btn btn-accent w-100 py-2 fw-semibold mt-2" style="font-size: 0.8125rem; border-radius: var(--radius-md);">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                </button>
+            </form>
+
+            <p class="text-center mt-4 mb-0" style="color: var(--text-muted); font-size: 0.8125rem;">
+                Don't have an account?
+                <a href="{% url 'accounts:register' %}" class="text-decoration-none fw-medium" style="color: var(--primary);">Register</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

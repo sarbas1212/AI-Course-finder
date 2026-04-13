@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Market Trends{% endblock %}
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="animation: fadeInUp 0.5s var(--ease-out) both;">
+        <div>
+            <h3 class="fw-bold mb-1" style="font-size: 1.375rem;"><i class="bi bi-graph-up-arrow me-2" style="color: var(--success);"></i>Career Market Trends</h3>
+            <p style="color: var(--text-muted); font-size: 0.775rem;" class="mb-0">Real-time industry demand and growth data</p>
+        </div>
+    </div>
+
+    <div class="nx-panel" style="padding: 0;">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Career</th>
+                        <th>Demand Score</th>
+                        <th>Avg Salary (₹)</th>
+                        <th>Growth Rate</th>
+                        <th class="pe-4">Trend</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for career in careers %}
+                    <tr>
+                        <td class="fw-semibold ps-4" style="font-size: 0.8125rem;">{{ career.career_name }}</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="progress flex-grow-1" style="height: 6px; max-width: 120px;">
+                                    <div class="progress-bar {% if career.demand_score >= 80 %}bg-success{% elif career.demand_score >= 60 %}bg-warning{% else %}bg-danger{% endif %}"
+                                         style="width: {{ career.demand_score }}%"></div>
+                                </div>
+                                <small class="fw-bold" style="font-size: 0.775rem; min-width: 28px;">{{ career.demand_score }}</small>
+                            </div>
+                        </td>
+                        <td style="font-size: 0.8125rem; color: var(--success); font-weight: 600;">₹{{ career.average_salary|floatformat:0 }}</td>
+                        <td style="font-size: 0.8125rem; font-weight: 600;">{{ career.growth_rate }}%</td>
+                        <td class="pe-4">
+                            <span class="badge" style="{% if career.trend == 'RISING' %}background: var(--success-subtle); color: var(--success);{% elif career.trend == 'STABLE' %}background: var(--info-subtle); color: var(--info);{% else %}background: var(--warning-subtle); color: var(--warning);{% endif %} font-size: 0.6rem;">
+                                {{ career.get_trend_icon }} {{ career.trend }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Manage Categories{% endblock %}
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="animation: fadeInUp 0.5s var(--ease-out) both;">
+        <div>
+            <h3 class="fw-bold mb-1" style="font-size: 1.375rem;"><i class="bi bi-collection-fill me-2" style="color: var(--primary);"></i>Manage Categories</h3>
+            <p style="color: var(--text-muted); font-size: 0.775rem;" class="mb-0">Aptitude test category management</p>
+        </div>
+    </div>
+
+    <!-- Create Form -->
+    <div class="nx-panel mb-4">
+        <div class="nx-panel-header">
+            <span class="nx-panel-title"><i class="bi bi-plus-circle me-2" style="color: var(--success);"></i>Add New Category</span>
+        </div>
+        <form method="post" class="row g-3 align-items-end mt-1">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="create">
+            <div class="col-md-4">
+                <label class="form-label" style="font-size: 0.775rem;">Name</label>
+                <input type="text" name="name" class="form-control" required placeholder="e.g., Logical Reasoning">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" style="font-size: 0.775rem;">Description</label>
+                <input type="text" name="description" class="form-control" placeholder="Brief description">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" style="font-size: 0.775rem;">Weight</label>
+                <input type="number" name="weight" class="form-control" step="0.1" value="1.0">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-accent w-100" style="border-radius: var(--radius-sm);"><i class="bi bi-plus-lg me-1"></i>Add</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Categories Table -->
+    <div class="nx-panel" style="padding: 0;">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th class="ps-4">Name</th><th>Description</th><th>Weight</th><th>Questions</th><th>Status</th><th class="pe-4">Actions</th></tr></thead>
+                <tbody>
+                    {% for cat in categories %}
+                    <tr>
+                        <td class="fw-semibold ps-4" style="font-size: 0.8125rem;">{{ cat.name }}</td>
+                        <td style="color: var(--text-muted); font-size: 0.775rem;">{{ cat.description|truncatewords:8 }}</td>
+                        <td style="font-size: 0.8125rem;">{{ cat.weight }}</td>
+                        <td><span class="badge" style="background: var(--primary-subtle); color: var(--primary); font-size: 0.65rem;">{{ cat.question_count }}</span></td>
+                        <td>
+                            <span class="badge" style="{% if cat.is_active %}background: var(--success-subtle); color: var(--success);{% else %}background: var(--bg-surface-overlay); color: var(--text-muted);{% endif %} font-size: 0.6rem;">
+                                {% if cat.is_active %}Active{% else %}Inactive{% endif %}
+                            </span>
+                        </td>
+                        <td class="pe-4">
+                            <form method="post" class="d-inline">{% csrf_token %}<input type="hidden" name="action" value="toggle"><input type="hidden" name="category_id" value="{{ cat.id }}"><button type="submit" class="btn btn-sm btn-outline-warning" style="font-size: 0.65rem; border-radius: var(--radius-sm);" title="Toggle"><i class="bi bi-toggle-on"></i></button></form>
+                            <form method="post" class="d-inline" onsubmit="return confirm('Delete this category?')">{% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="category_id" value="{{ cat.id }}"><button type="submit" class="btn btn-sm btn-outline-danger" style="font-size: 0.65rem; border-radius: var(--radius-sm);" title="Delete"><i class="bi bi-trash"></i></button></form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

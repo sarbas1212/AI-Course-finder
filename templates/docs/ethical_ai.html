@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Ethical AI & Responsible Design{% endblock %}
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="mb-4" style="animation: fadeInUp 0.5s var(--ease-out) both;">
+                <h2 class="fw-bold mb-1" style="font-size: 1.5rem;"><i class="bi bi-shield-check me-2" style="color: var(--success);"></i>Ethical AI & Responsible Design</h2>
+                <p style="color: var(--text-muted); font-size: 0.8125rem;">Our commitment to transparency, fairness, and user safety.</p>
+            </div>
+
+            <div class="nx-panel mb-4">
+                <div class="alert mb-4" style="background: var(--warning-subtle); border: 1px solid rgba(251,191,36,0.2); border-radius: var(--radius-md);">
+                    <i class="bi bi-exclamation-triangle-fill me-2" style="color: var(--warning);"></i>
+                    <strong style="color: var(--warning);">Disclaimer:</strong> <span style="color: var(--text-secondary);">This system provides AI-based career suggestions and does not replace professional counselling.
+                    Recommendations are generated using large language models and may contain inaccuracies.</span>
+                </div>
+
+                <h4 class="fw-bold mt-4 mb-3" style="font-size: 1rem;"><i class="bi bi-exclamation-diamond me-2" style="color: var(--danger);"></i>AI Bias Risks</h4>
+                <ul style="color: var(--text-secondary); font-size: 0.8125rem; line-height: 1.8;">
+                    <li>LLMs are trained on internet data which may encode societal biases related to gender, caste, region, and socioeconomic status.</li>
+                    <li>Career recommendations may unintentionally favor popular or mainstream career paths over niche or emerging fields.</li>
+                    <li>Aptitude tests may have cultural biases — questions are designed with Indian context awareness but cannot cover all regional variations.</li>
+                </ul>
+
+                <h4 class="fw-bold mt-4 mb-3" style="font-size: 1rem;"><i class="bi bi-cpu me-2" style="color: var(--primary);"></i>Limitations of LLM-Based Recommendations</h4>
+                <ul style="color: var(--text-secondary); font-size: 0.8125rem; line-height: 1.8;">
+                    <li>LLMs do not have real-time access to job market data — market demand scores are from static data that may become outdated.</li>
+                    <li>Recommendations are probabilistic, not deterministic — the same input may produce slightly different outputs.</li>
+                    <li>The system cannot assess soft skills, personality traits, or emotional intelligence with full accuracy.</li>
+                    <li>AI confidence scores are self-reported by the model and should not be interpreted as guarantees.</li>
+                </ul>
+
+                <h4 class="fw-bold mt-4 mb-3" style="font-size: 1rem;"><i class="bi bi-globe-asia-australia me-2" style="color: var(--info);"></i>Cultural and Regional Limitations</h4>
+                <ul style="color: var(--text-secondary); font-size: 0.8125rem; line-height: 1.8;">
+                    <li>Career paths and certifications are primarily relevant to the Indian education system and job market.</li>
+                    <li>Regional career opportunities and language-specific roles may not be fully represented.</li>
+                    <li>Salary data is approximate and varies significantly across Indian states and cities.</li>
+                </ul>
+
+                <h4 class="fw-bold mt-4 mb-3" style="font-size: 1rem;"><i class="bi bi-lock-fill me-2" style="color: var(--success);"></i>Data Privacy Considerations</h4>
+                <ul style="color: var(--text-secondary); font-size: 0.8125rem; line-height: 1.8;">
+                    <li>User profiles and aptitude responses are stored securely in a PostgreSQL database.</li>
+                    <li>AI prompts are constructed from user data — this data is sent to the OpenAI API for processing.</li>
+                    <li>Chat history is stored locally and can be deleted by the user.</li>
+                    <li>No user data is sold, shared with third parties, or used for advertising purposes.</li>
+                    <li>AI request logs are maintained for debugging and system improvement only.</li>
+                </ul>
+
+                <h4 class="fw-bold mt-4 mb-3" style="font-size: 1rem;"><i class="bi bi-shield-lock-fill me-2" style="color: var(--warning);"></i>Prompt Injection Protection</h4>
+                <ul style="color: var(--text-secondary); font-size: 0.8125rem; line-height: 1.8;">
+                    <li>All user inputs are sanitized before inclusion in AI prompts.</li>
+                    <li>Known injection patterns are detected and blocked.</li>
+                    <li>User input is never directly merged into system-level instructions.</li>
+                    <li>Structured prompt templates ensure separation between instructions and data.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

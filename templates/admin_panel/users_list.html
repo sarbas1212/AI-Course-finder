@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="animation: fadeInUp 0.5s var(--ease-out) both;">
+        <div>
+            <h3 class="fw-bold mb-1" style="font-size: 1.375rem;"><i class="bi bi-people-fill me-2" style="color: var(--primary);"></i>Student Users</h3>
+            <p style="color: var(--text-muted); font-size: 0.775rem;" class="mb-0">All registered students on the platform</p>
+        </div>
+        <a href="{% url 'admin_panel:export_users_csv' %}" class="btn btn-outline-primary btn-sm px-3" style="font-size: 0.7rem; border-radius: var(--radius-sm);"><i class="bi bi-download me-1"></i>Export CSV</a>
+    </div>
+    <div class="nx-panel" style="padding: 0;">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th class="ps-4">Username</th><th>Email</th><th>Name</th><th>Joined</th><th class="pe-4">Profile</th></tr></thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td class="ps-4">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="nx-avatar" style="width: 28px; height: 28px; font-size: 0.6rem;">{{ u.first_name|default:u.username|truncatechars:1|upper }}</div>
+                                <span class="fw-semibold" style="font-size: 0.8125rem;">{{ u.username }}</span>
+                            </div>
+                        </td>
+                        <td style="color: var(--text-muted); font-size: 0.775rem;">{{ u.email }}</td>
+                        <td style="font-size: 0.8125rem;">{{ u.first_name }} {{ u.last_name }}</td>
+                        <td style="color: var(--text-muted); font-size: 0.775rem;">{{ u.date_joined|date:"d M Y" }}</td>
+                        <td class="pe-4">{% if u.profile.qualification %}<span class="badge" style="background: var(--success-subtle); color: var(--success); font-size: 0.6rem;">Complete</span>{% else %}<span class="badge" style="background: var(--warning-subtle); color: var(--warning); font-size: 0.6rem;">Incomplete</span>{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

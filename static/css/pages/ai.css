@@ -1,0 +1,151 @@
+/* ═══════════════════════════════════════════════════════════════════
+   CareerAI — Nexus · AI Pages Styles
+   Recommendations · Generate · Roadmap
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Career match card */
+.nx-career-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all 0.3s var(--ease-out);
+}
+.nx-career-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-hover);
+}
+
+.nx-career-rank {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-subtle);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+/* AI analysis header */
+.nx-ai-header {
+    background: var(--bg-surface-raised);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    animation: fadeInUp 0.6s var(--ease-out) 0.1s both;
+}
+
+/* Skill gap table */
+.nx-gap-row {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+}
+.nx-gap-row:last-child { border-bottom: none; }
+
+/* Analyzing state */
+.nx-analyzing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    background: var(--primary-subtle);
+    border: 1px solid rgba(79, 156, 249, 0.15);
+}
+.nx-analyzing-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(79, 156, 249, 0.3);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* What you'll get panel */
+.nx-info-panel {
+    background: var(--bg-surface-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+}
+
+/* Timeline override for roadmap */
+.timeline {
+    position: relative;
+    padding-left: 2.5rem;
+    margin-top: 1rem;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 8px;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--primary), var(--accent), transparent);
+    opacity: 0.3;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 1.75rem;
+    animation: fadeInUp 0.5s var(--ease-out) both;
+}
+.timeline-item:nth-child(1) { animation-delay: 0.1s; }
+.timeline-item:nth-child(2) { animation-delay: 0.2s; }
+.timeline-item:nth-child(3) { animation-delay: 0.3s; }
+.timeline-item:nth-child(4) { animation-delay: 0.4s; }
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.5rem;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid var(--bg-surface);
+    transform: translateX(4px);
+    z-index: 1;
+}
+
+.career-card {
+    transition: all 0.3s var(--ease-out);
+}
+.career-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-hover);
+}
+
+/* Auth page */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.auth-page::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79, 156, 249, 0.06) 0%, transparent 70%);
+    top: 15%;
+    right: 15%;
+    pointer-events: none;
+}

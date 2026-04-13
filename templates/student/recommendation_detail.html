@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Recommendation Detail{% endblock %}
+{% block page_breadcrumb %}AI Report v{{ rec.version }}{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/pages/ai.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3" style="animation: fadeInUp 0.5s var(--ease-out) both;">
+        <div>
+            <div class="d-flex align-items-center mb-2">
+                <h1 class="page-title mb-0 me-3">AI Career Report</h1>
+                <span class="badge px-2 py-1" style="background: var(--primary-subtle); color: var(--primary); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em;">Version {{ rec.version }}</span>
+            </div>
+            <p class="page-subtitle mb-0">
+                <i class="bi bi-clock me-1"></i> Generated {{ rec.created_at|date:"d M Y, H:i" }} &bull; <i class="bi bi-cpu me-1"></i> {{ rec.model_used }}
+            </p>
+        </div>
+        
+        {% if rec.confidence_score %}
+        <div class="nx-confidence-meter">
+            <div class="circular-progress" style="--progress: {{ rec.confidence_score }}%; width: 40px; height: 40px;">
+                <style>.circular-progress::before { width: 32px; height: 32px; }</style>
+                <span style="font-size: 0.6rem;">{{ rec.confidence_score }}</span>
+            </div>
+            <div>
+                <span class="d-block nx-metric-label" style="line-height: 1;">Confidence</span>
+                <span class="fw-bold" style="font-size: 1rem; line-height: 1;">{{ rec.confidence_score }}%</span>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- AI Analysis Overview -->
+    <div class="nx-ai-header mb-4">
+        <div class="d-flex align-items-start gap-3">
+            <div style="width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--primary-subtle); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="bi bi-lightbulb-fill" style="font-size: 1.1rem;"></i>
+            </div>
+            <div>
+                <h5 class="fw-bold mb-2" style="font-size: 0.9375rem;">AI Analysis Overview</h5>
+                <p style="color: var(--text-secondary); font-size: 0.8125rem; line-height: 1.7; margin-bottom: 0;">
+                    {{ explainability }}
+                </p>
+                {% if confidence_reasoning %}
+                <div class="mt-3 pt-3" style="border-top: 1px solid var(--border);">
+                    <div class="d-flex align-items-start gap-2">
+                        <i class="bi bi-info-circle mt-1" style="color: var(--text-muted); font-size: 0.8rem;"></i>
+                        <p class="mb-0" style="color: var(--text-muted); font-size: 0.775rem;">{{ confidence_reasoning }}</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Career Paths -->
+    <h3 class="fw-bold mb-3" style="font-size: 1.0625rem;">Recommended Career Paths</h3>
+    <div class="row g-3 mb-5">
+        {% for career in career_paths %}
+        <div class="col-lg-4">
+            <div class="card career-card border-0 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="nx-career-rank">{{ forloop.counter }}</div>
+                            <h5 class="fw-bold mb-0" style="font-size: 0.9375rem;">{{ career.name }}</h5>
+                        </div>
+                        <span class="badge" style="background: var(--success-subtle); color: var(--success); font-size: 0.7rem;">{{ career.match_score }}%</span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.775rem; line-height: 1.6;" class="mb-3">{{ career.description }}</p>
+                    
+                    {% if career.demand_score %}
+                    <div class="rounded-3 p-3" style="background: var(--bg-surface-raised); border: 1px solid var(--border);">
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <span class="d-block nx-metric-label">Demand</span>
+                                <span class="fw-semibold" style="font-size: 0.8125rem;">{{ career.demand_score|default:"N/A" }}{% if career.demand_score %}/100{% endif %}</span>
+                            </div>
+                            <div class="col-6">
+                                <span class="d-block nx-metric-label">Trend</span>
+                                <span class="fw-semibold" style="font-size: 0.8125rem;">{{ career.trend|title|default:"N/A" }}</span>
+                            </div>
+                            <div class="col-6">
+                                <span class="d-block nx-metric-label">Avg Salary</span>
+                                <span class="fw-semibold" style="color: var(--success); font-size: 0.8125rem;">{% if career.average_salary %}₹{{ career.average_salary }}{% else %}N/A{% endif %}</span>
+                            </div>
+                            <div class="col-6">
+                                <span class="d-block nx-metric-label">Growth</span>
+                                <span class="fw-semibold" style="color: var(--accent); font-size: 0.8125rem;">{% if career.growth_rate %}+{{ career.growth_rate }}%{% else %}N/A{% endif %}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="row g-4 mb-5">
+        <!-- Left Column: Skills -->
+        <div class="col-lg-7">
+            <h4 class="fw-bold mb-3" style="font-size: 1rem;">Skill Gap Analysis</h4>
+            <div class="nx-panel mb-4">
+                <div class="table-responsive">
+                    <table class="table mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th class="ps-0">Skill</th>
+                                <th class="text-center">Gap Level</th>
+                                <th class="text-end pe-0">Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for gap in skill_gaps %}
+                            <tr>
+                                <td class="ps-0 py-3">
+                                    <span class="fw-semibold d-block" style="font-size: 0.8125rem; color: var(--text-primary);">{{ gap.skill }}</span>
+                                    <span style="color: var(--text-muted); font-size: 0.7rem;">Level {{ gap.current_level }} <i class="bi bi-arrow-right mx-1"></i> Target {{ gap.required_level }}</span>
+                                </td>
+                                <td class="text-center py-3" style="width: 140px;">
+                                    <div class="progress" style="height: 5px; width: 100%; margin: 0 auto;">
+                                        <div class="progress-bar" style="width: {% widthratio gap.current_level gap.required_level 100 %}%;" role="progressbar"></div>
+                                    </div>
+                                </td>
+                                <td class="text-end pe-0 py-3">
+                                    {% if gap.priority|lower == 'high' %}
+                                        <span class="badge" style="background: var(--danger-subtle); color: var(--danger);">{{ gap.priority }}</span>
+                                    {% elif gap.priority|lower == 'medium' %}
+                                        <span class="badge" style="background: var(--warning-subtle); color: var(--warning);">{{ gap.priority }}</span>
+                                    {% else %}
+                                        <span class="badge" style="background: var(--info-subtle); color: var(--info);">{{ gap.priority }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-3" style="font-size: 0.9375rem;"><i class="bi bi-award me-2" style="color: var(--primary);"></i>Certifications</h5>
+                    <div class="nx-panel h-100">
+                        <ul class="list-unstyled mb-0">
+                            {% for cert in certifications %}
+                            <li class="py-2" style="border-bottom: 1px solid var(--border);">
+                                <span class="d-block fw-semibold mb-1" style="font-size: 0.8125rem; color: var(--text-primary);">{{ cert.name }}</span>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span style="color: var(--text-muted); font-size: 0.7rem;"><i class="bi bi-building me-1"></i>{{ cert.provider }}</span>
+                                    {% if cert.url %}<a href="{{ cert.url }}" target="_blank" class="fw-medium text-decoration-none" style="font-size: 0.7rem; color: var(--primary);"><i class="bi bi-link-45deg me-1"></i>View</a>{% endif %}
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-3" style="font-size: 0.9375rem;"><i class="bi bi-journal-bookmark me-2" style="color: var(--warning);"></i>Entrance Exams</h5>
+                    <div class="nx-panel h-100">
+                        <ul class="list-unstyled mb-0">
+                            {% for exam in entrance_exams %}
+                            <li class="py-2" style="border-bottom: 1px solid var(--border);">
+                                <span class="d-block fw-semibold mb-1" style="font-size: 0.8125rem; color: var(--text-primary);">{{ exam.name }}</span>
+                                <span class="d-block" style="color: var(--text-muted); font-size: 0.75rem;"><i class="bi bi-info-circle me-1"></i>{{ exam.relevance }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Roadmap -->
+        <div class="col-lg-5">
+            <div class="nx-panel h-100">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="bi bi-map-fill me-2" style="color: var(--primary);"></i>
+                    <h4 class="fw-bold mb-0" style="font-size: 1rem;">Execution Roadmap</h4>
+                </div>
+                <div class="timeline">
+                    {% for phase in roadmap %}
+                    <div class="timeline-item">
+                        <div class="p-3 rounded-3" style="background: var(--bg-surface-raised); border: 1px solid var(--border);">
+                            <h6 class="fw-bold mb-1" style="font-size: 0.8125rem; color: var(--primary);">{{ phase.phase }}</h6>
+                            <span class="badge mb-2" style="background: var(--bg-surface-overlay); color: var(--text-muted); border: 1px solid var(--border); font-size: 0.6rem;"><i class="bi bi-clock me-1"></i>{{ phase.duration }}</span>
+                            
+                            <ul class="mb-0 ps-3" style="color: var(--text-muted); font-size: 0.75rem;">
+                                {% for task in phase.tasks %}
+                                <li class="mb-1">{{ task }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'components/ai_disclaimer.html' %}
+</div>
+{% endblock %}

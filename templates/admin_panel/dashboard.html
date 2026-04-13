@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="animation: fadeInUp 0.5s var(--ease-out) both;">
+        <div>
+            <h3 class="fw-bold mb-1" style="font-size: 1.375rem;"><i class="bi bi-speedometer2 me-2" style="color: var(--primary);"></i>Admin Analytics</h3>
+            <p style="color: var(--text-muted); font-size: 0.775rem;" class="mb-0">System-wide performance overview</p>
+        </div>
+    </div>
+
+    <!-- KPI Row -->
+    <div class="row g-3 mb-5">
+        <div class="col-sm-6 col-md-4 col-xl-2">
+            <div class="card stat-card border-0 h-100">
+                <div class="card-body text-center py-3">
+                    <div class="stat-icon mx-auto mb-2" style="background: var(--primary-subtle); color: var(--primary);">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0" style="font-size: 1.5rem;">{{ total_users }}</h3>
+                    <span class="nx-metric-label">Students</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-xl-2">
+            <div class="card stat-card border-0 h-100">
+                <div class="card-body text-center py-3">
+                    <div class="stat-icon mx-auto mb-2" style="background: var(--success-subtle); color: var(--success);">
+                        <i class="bi bi-clipboard-check-fill"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0" style="font-size: 1.5rem; color: var(--success);">{{ total_tests }}</h3>
+                    <span class="nx-metric-label">Tests Taken</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-xl-2">
+            <div class="card stat-card border-0 h-100">
+                <div class="card-body text-center py-3">
+                    <div class="stat-icon mx-auto mb-2" style="background: var(--accent-subtle); color: var(--accent);">
+                        <i class="bi bi-percent"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0" style="font-size: 1.5rem; color: var(--accent);">{{ avg_score }}%</h3>
+                    <span class="nx-metric-label">Avg Score</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-xl-2">
+            <div class="card stat-card border-0 h-100">
+                <div class="card-body text-center py-3">
+                    <div class="stat-icon mx-auto mb-2" style="background: var(--highlight-subtle); color: var(--highlight);">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0 gradient-text" style="font-size: 1.5rem;">{{ total_recommendations }}</h3>
+                    <span class="nx-metric-label">Recommendations</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-xl-2">
+            <div class="card stat-card border-0 h-100">
+                <div class="card-body text-center py-3">
+                    <div class="stat-icon mx-auto mb-2" style="background: var(--warning-subtle); color: var(--warning);">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0" style="font-size: 1.5rem; color: var(--warning);">{{ total_ai_requests }}</h3>
+                    <span class="nx-metric-label">AI Requests</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-xl-2">
+            <div class="card stat-card border-0 h-100">
+                <div class="card-body text-center py-3">
+                    <div class="stat-icon mx-auto mb-2" style="background: var(--danger-subtle); color: var(--danger);">
+                        <i class="bi bi-heart-pulse-fill"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0" style="font-size: 1.5rem; color: var(--danger);">{{ success_rate }}%</h3>
+                    <span class="nx-metric-label">Success Rate</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Top Careers -->
+        <div class="col-lg-6">
+            <div class="nx-panel h-100">
+                <div class="nx-panel-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-trophy-fill" style="color: var(--warning);"></i>
+                        <span class="nx-panel-title">Most Recommended Careers</span>
+                    </div>
+                </div>
+                {% for name, count in top_careers %}
+                <div class="d-flex justify-content-between align-items-center py-3" style="border-bottom: 1px solid var(--border);">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="nx-career-rank" style="width: 24px; height: 24px; font-size: 0.65rem;">{{ forloop.counter }}</span>
+                        <span class="fw-medium" style="font-size: 0.8125rem;">{{ name }}</span>
+                    </div>
+                    <span class="badge" style="background: var(--primary); font-size: 0.7rem;">{{ count }}</span>
+                </div>
+                {% empty %}
+                <p style="color: var(--text-muted); padding: 1rem 0;">No recommendations yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Recent AI Logs -->
+        <div class="col-lg-6">
+            <div class="nx-panel h-100">
+                <div class="nx-panel-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-activity" style="color: var(--accent);"></i>
+                        <span class="nx-panel-title">Recent AI Activity</span>
+                    </div>
+                    <a href="{% url 'admin_panel:ai_monitoring' %}" class="btn btn-sm btn-outline-primary" style="font-size: 0.65rem; border-radius: var(--radius-sm);">View All</a>
+                </div>
+                {% for log in recent_logs %}
+                <div class="d-flex justify-content-between align-items-center py-3" style="border-bottom: 1px solid var(--border);">
+                    <div>
+                        <small class="fw-semibold" style="font-size: 0.775rem;">{{ log.user.username|default:"System" }}</small>
+                        <small class="d-block" style="color: var(--text-muted); font-size: 0.65rem;">{{ log.request_type }} — {{ log.created_at|date:"H:i" }}</small>
+                    </div>
+                    <span class="badge" style="{% if log.status == 'SUCCESS' %}background: var(--success-subtle); color: var(--success);{% else %}background: var(--danger-subtle); color: var(--danger);{% endif %} font-size: 0.6rem;">
+                        {{ log.status }}
+                    </span>
+                </div>
+                {% empty %}
+                <p style="color: var(--text-muted); padding: 1rem 0;">No AI requests logged yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Export -->
+    <div class="nx-panel mt-4">
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <span class="nx-metric-label me-2">Export Data</span>
+            <a href="{% url 'admin_panel:export_users_csv' %}" class="btn btn-outline-primary px-3" style="font-size: 0.75rem; border-radius: var(--radius-sm);"><i class="bi bi-filetype-csv me-2"></i>Users CSV</a>
+            <a href="{% url 'admin_panel:export_scores_csv' %}" class="btn btn-outline-success px-3" style="font-size: 0.75rem; border-radius: var(--radius-sm);"><i class="bi bi-filetype-csv me-2"></i>Scores CSV</a>
+            <a href="{% url 'admin_panel:export_report_pdf' %}" class="btn btn-outline-danger px-3" style="font-size: 0.75rem; border-radius: var(--radius-sm);"><i class="bi bi-filetype-pdf me-2"></i>PDF Report</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

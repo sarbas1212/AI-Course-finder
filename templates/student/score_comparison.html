@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block title %}Score History{% endblock %}
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="animation: fadeInUp 0.5s var(--ease-out) both;">
+        <div>
+            <h3 class="fw-bold mb-1" style="font-size: 1.375rem;"><i class="bi bi-clock-history me-2" style="color: var(--primary);"></i>Score History</h3>
+            <p style="color: var(--text-muted); font-size: 0.775rem;" class="mb-0">Track your aptitude progress over time</p>
+        </div>
+    </div>
+
+    {% if comparison %}
+    <!-- Comparison Card -->
+    <div class="nx-panel mb-4">
+        <div class="nx-panel-header">
+            <span class="nx-panel-title">Latest vs Previous Attempt</span>
+        </div>
+        <div class="row g-3 mb-4 mt-1">
+            <div class="col-md-4 text-center">
+                <span class="nx-metric-label d-block mb-1">Previous Score</span>
+                <h3 class="fw-bold" style="font-size: 1.75rem;">{{ comparison.previous.total_score }}%</h3>
+            </div>
+            <div class="col-md-4 text-center">
+                <span class="nx-metric-label d-block mb-1">Change</span>
+                <h3 class="fw-bold" style="font-size: 1.75rem; {% if comparison.score_diff > 0 %}color: var(--success);{% elif comparison.score_diff < 0 %}color: var(--danger);{% endif %}">
+                    {% if comparison.score_diff > 0 %}+{% endif %}{{ comparison.score_diff }}%
+                </h3>
+            </div>
+            <div class="col-md-4 text-center">
+                <span class="nx-metric-label d-block mb-1">Latest Score</span>
+                <h3 class="fw-bold gradient-text" style="font-size: 1.75rem;">{{ comparison.latest.total_score }}%</h3>
+            </div>
+        </div>
+
+        <h6 class="fw-bold mb-3" style="font-size: 0.875rem;">Category Comparison</h6>
+        {% for cat, data in comparison.category_diff.items %}
+        <div class="mb-4">
+            <div class="d-flex justify-content-between mb-1">
+                <span class="fw-medium" style="font-size: 0.8125rem;">{{ cat }}</span>
+                <span style="font-size: 0.775rem; font-weight: 600; {% if data.diff > 0 %}color: var(--success);{% elif data.diff < 0 %}color: var(--danger);{% else %}color: var(--text-muted);{% endif %}">
+                    {% if data.diff > 0 %}+{% endif %}{{ data.diff }}%
+                </span>
+            </div>
+            <div class="progress mb-1" style="height: 12px;">
+                <div class="progress-bar bg-secondary" style="width: {{ data.previous }}%; font-size: 0.6rem; font-weight: 600;" title="Previous: {{ data.previous }}%">
+                    {{ data.previous }}%
+                </div>
+            </div>
+            <div class="progress" style="height: 12px;">
+                <div class="progress-bar" style="width: {{ data.latest }}%; font-size: 0.6rem; font-weight: 600;" title="Latest: {{ data.latest }}%">
+                    {{ data.latest }}%
+                </div>
+            </div>
+            <div class="d-flex justify-content-between mt-1">
+                <small style="color: var(--text-muted); font-size: 0.6rem;">Previous</small>
+                <small style="color: var(--text-muted); font-size: 0.6rem;">Latest</small>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- All Results Table -->
+    <div class="nx-panel">
+        <div class="nx-panel-header">
+            <span class="nx-panel-title">All Attempts</span>
+        </div>
+        {% if results %}
+        <div class="table-responsive mt-1">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Attempt</th>
+                        <th>Score</th>
+                        <th>Correct</th>
+                        <th>Date</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in results %}
+                    <tr>
+                        <td><span class="badge" style="background: var(--primary-subtle); color: var(--primary);">#{{ r.attempt_number }}</span></td>
+                        <td><strong>{{ r.total_score }}%</strong></td>
+                        <td style="color: var(--text-secondary);">{{ r.correct_answers }}/{{ r.total_questions }}</td>
+                        <td style="color: var(--text-muted); font-size: 0.775rem;">{{ r.completed_at|date:"d M Y, H:i" }}</td>
+                        <td><a href="{% url 'aptitude:result' pk=r.pk %}" class="btn btn-sm btn-outline-primary" style="font-size: 0.65rem; border-radius: var(--radius-sm);">View</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="nx-empty-state py-4">
+            <div class="nx-empty-icon"><i class="bi bi-clipboard-x"></i></div>
+            <p style="color: var(--text-muted);" class="mt-2">No test attempts yet.</p>
+            <a href="{% url 'aptitude:start' %}" class="btn btn-accent px-4" style="border-radius: var(--radius-md);">Take Your First Test</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
