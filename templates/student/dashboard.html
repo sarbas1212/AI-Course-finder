@@ -127,10 +127,11 @@
                         <div class="nx-metric">
                             <span class="nx-metric-label">Key Areas of Interest</span>
                             <div class="d-flex flex-wrap gap-2 mt-1">
-                                {% for interest in profile.get_interests_display|slice:"," %}
-                                    <span class="nx-tag">{{ profile.get_interests_display }}</span>
+                                {% for interest in profile.interests %}
+                                    <span class="nx-tag">{{ interest }}</span>
+                                {% empty %}
+                                    <span class="nx-tag" style="color: var(--text-muted);">Not specified</span>
                                 {% endfor %}
-                                <span class="nx-tag">{{ profile.get_interests_display }}</span>
                             </div>
                         </div>
                     </div>

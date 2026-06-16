@@ -105,17 +105,20 @@ def manage_questions_view(request):
     if request.method == 'POST':
         action = request.POST.get('action')
         if action == 'create':
-            Question.objects.create(
-                category_id=request.POST.get('category'),
-                text=request.POST.get('text', '').strip(),
-                option_a=request.POST.get('option_a', '').strip(),
-                option_b=request.POST.get('option_b', '').strip(),
-                option_c=request.POST.get('option_c', '').strip(),
-                option_d=request.POST.get('option_d', '').strip(),
-                correct_option=request.POST.get('correct_option', 'A'),
-                difficulty=request.POST.get('difficulty', 'MEDIUM'),
-            )
-            messages.success(request, 'Question created.')
+            if Question.objects.count() >= 50:
+                messages.error(request, 'Question limit reached. You can only have up to 50 questions.')
+            else:
+                Question.objects.create(
+                    category_id=request.POST.get('category'),
+                    text=request.POST.get('text', '').strip(),
+                    option_a=request.POST.get('option_a', '').strip(),
+                    option_b=request.POST.get('option_b', '').strip(),
+                    option_c=request.POST.get('option_c', '').strip(),
+                    option_d=request.POST.get('option_d', '').strip(),
+                    correct_option=request.POST.get('correct_option', 'A'),
+                    difficulty=request.POST.get('difficulty', 'MEDIUM'),
+                )
+                messages.success(request, 'Question created.')
         elif action == 'delete':
             Question.objects.filter(id=request.POST.get('question_id')).delete()
             messages.success(request, 'Question deleted.')
